@@ -52,52 +52,7 @@ Catturando il traffico di rete del browser tramite file **HAR** (*Preserve Log*)
 ![Sottodomini DNS Network](assets/05-affiliate-subdomains-dns.png)
 
 ---
-flowchart TD
-    subgraph ADS ["1. ACQUISIZIONE TRAFFICO (META ADS - UE DSA)"]
-        FARM["<b>Domain Farm (200+ domini)</b><br/>Broker seriale (Atak Domain / PDR)<br/>Sito vetrina: ad-alchemy[.]com"]
-        BM["<b>Business Manager Verificato</b><br/>Pagante UE DSA (Germania) / PXP BM<br/>Pagina: Aviawin (14 inserzioni attive)"]
-        FARM -->|"Fornisce domini vetrina<br/>per verifica DSA"| BM
-    end
-
-    subgraph ESCA ["2. INFRASTRUTTURA ESCA & WEB-APP"]
-        CF["<b>Dominio Ponte (Cloudflare)</b><br/>aviawinbot[.]com (Reg. Porto, PT)<br/>12 sottodomini nazionali (it, es, pt, fr...)"]
-        VERCEL["<b>Finta Web-App 'OGB Aviator'</b><br/>play[.]aviawinbot[.]com/login (Vercel)<br/>API Serverless: POST /api/apps/play-auth"]
-        BM -->|"Click su inserzione<br/>it[.]aviawinbot[.]com/d74c41"| CF
-        CF -->|"Accesso post-deposito"| VERCEL
-    end
-
-    subgraph TG ["3. FUNNEL TELEGRAM & MEDIA BUYERS"]
-        BOT["<b>Batteria Bot Multilingua</b><br/>@aviawinitbot (ID: 8882071552)<br/>Audio/Video preregistrati (Martingala)"]
-        OP["<b>Team Media Buyer Russofono</b><br/>Operatore centrale: @avi_manager<br/>Canale VIP privato 'OGB Aviator'"]
-        CF -->|"Smistamento chat"| BOT
-        OP -->|"Gestisce & chiude utenti"| BOT
-    end
-
-    subgraph AFF ["4. NETWORK AFFILIAZIONE"]
-        TRACK["<b>Tracker Multi-Brand (AWS)</b><br/>glzz[.]myloric[.]com / kongaffs[.]myloric[.]com<br/>18 sottodomini casinò gemelli"]
-        ID["<b>Targa Economica Affiliato</b><br/>Parametro: mid=394314_XXXXXXX<br/>Salvataggio Btag in localStorage"]
-        BOT -->|"Redirect HTTP 302"| TRACK
-        TRACK --- ID
-    end
-
-    subgraph CASINO ["5. GRUPPO OFFSHORE & PAGAMENTI"]
-        MIRROR["<b>Casinò Mirror (No Licenza ADM)</b><br/>golazzo100[.]com ➔ golazzo969[.]com<br/>IP: 154.194.0[.]86 (CDN Cloudflare)"]
-        HOLDING["<b>Capogruppo & Infrastruttura IP</b><br/>SoftGenius N.V. (Curaçao, Reg. 161182)<br/>Licenza Curaçao OGL/2024/1164/0643"]
-        SHELL["<b>Società Operatrice Schermo</b><br/>SpinStack Solutions S.R.L. (Costa Rica)<br/>Sigillo Tobique Gaming Commission"]
-        PAY["<b>Agente Pagamenti UE (Cipro)</b><br/>MA MERIDIA LIMITED (Reg. HE 462673)<br/>Ex controllata: XLNC Ltd (HE 436468)"]
-
-        TRACK -->|"Redirect HTTP 307"| MIRROR
-        HOLDING -->|"Fornisce rete IP<br/>154.194.0.0/24"| MIRROR
-        SHELL -->|"Gestisce operatività<br/>dichiarata nel footer"| MIRROR
-        PAY -->|"Processa pagamenti<br/>in Euro per il gruppo"| MIRROR
-    end
-
-    style ADS fill:#1e293b,stroke:#38bdf8,color:#f8fafc
-    style ESCA fill:#1e293b,stroke:#a855f7,color:#f8fafc
-    style TG fill:#1e293b,stroke:#22c55e,color:#f8fafc
-    style AFF fill:#1e293b,stroke:#eab308,color:#f8fafc
-    style CASINO fill:#1e293b,stroke:#ef4444,color:#f8fafc
-
+V
 ## 6. Tabella degli Indicatori di Compromissione (IoC)
 
 | Categoria | Indicatore (Defanged) | Ruolo nell'infrastruttura |
