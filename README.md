@@ -100,6 +100,8 @@ flowchart TD
     style TG fill:#1e293b,stroke:#22c55e,color:#f8fafc
     style AFF fill:#1e293b,stroke:#eab308,color:#f8fafc
     style CASINO fill:#1e293b,stroke:#ef4444,color:#f8fafc
+  ```
+    
 
 ## 6. Tabella degli Indicatori di Compromissione (IoC)
 
