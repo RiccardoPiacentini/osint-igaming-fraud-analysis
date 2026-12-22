@@ -52,7 +52,55 @@ Catturando il traffico di rete del browser tramite file **HAR** (*Preserve Log*)
 ![Sottodomini DNS Network](assets/05-affiliate-subdomains-dns.png)
 
 ---
-V
+### Architettura Visiva della Rete (Mappa dei Collegamenti)
+
+```mermaid
+flowchart TD
+    subgraph ADS ["1. ACQUISIZIONE TRAFFICO (META ADS - UE DSA)"]
+        FARM["Domain Farm (200+ domini)<br>Broker seriale (Atak Domain / PDR)<br>Sito vetrina: ad-alchemy.com"]
+        BM["Business Manager Verificato<br>Pagante UE DSA (Germania) / PXP BM<br>Pagina: Aviawin (14 inserzioni attive)"]
+        FARM -->|"Fornisce domini per verifica DSA"| BM
+    end
+
+    subgraph ESCA ["2. INFRASTRUTTURA ESCA E WEB-APP"]
+        CF["Dominio Ponte (Cloudflare)<br>aviawinbot.com (Reg. Porto, PT)<br>12 sottodomini nazionali (it, es, pt, fr)"]
+        VERCEL["Finta Web-App OGB Aviator<br>aviawinbot.com (Vercel)<br>API: POST /api/apps/play-auth"]
+        BM -->|"Click su inserzione"| CF
+        CF -->|"Accesso post-deposito"| VERCEL
+    end
+
+    subgraph TG ["3. FUNNEL TELEGRAM E MEDIA BUYERS"]
+        BOT["Batteria Bot Multilingua<br>aviawinitbot (ID: 8882071552)<br>Audio/Video preregistrati (Martingala)"]
+        OP["Team Media Buyer Russofono<br>Operatore centrale: avi_manager<br>Canale VIP privato OGB Aviator"]
+        CF -->|"Smistamento chat"| BOT
+        OP -->|"Gestisce e chiude utenti"| BOT
+    end
+
+    subgraph AFF ["4. NETWORK AFFILIAZIONE"]
+        TRACK["Tracker Multi-Brand (AWS)<br>myloric.com / myloric.com<br>18 sottodomini casino gemelli"]
+        ID["Targa Economica Affiliato<br>Parametro: mid=394314_XXXXXXX<br>Salvataggio Btag in localStorage"]
+        BOT -->|"Redirect HTTP 302"| TRACK
+        TRACK --- ID
+    end
+
+    subgraph CASINO ["5. GRUPPO OFFSHORE E PAGAMENTI"]
+        MIRROR["Casino Mirror (No Licenza ADM)<br>golazzo100.com -> golazzo969.com<br>IP: 154.194.0.86 (CDN Cloudflare)"]
+        HOLDING["Capogruppo e Infrastruttura IP<br>SoftGenius N.V. (Curacao, Reg. 161182)<br>Licenza OGL/2024/1164/0643"]
+        SHELL["Societa Operatrice Schermo<br>SpinStack Solutions S.R.L. (Costa Rica)<br>Sigillo Tobique Gaming Commission"]
+        PAY["Agente Pagamenti UE (Cipro)<br>MA MERIDIA LIMITED (Reg. HE 462673)<br>Ex controllata: XLNC Ltd (HE 436468)"]
+
+        TRACK -->|"Redirect HTTP 307"| MIRROR
+        HOLDING -->|"Fornisce rete IP 154.194.0.0/24"| MIRROR
+        SHELL -->|"Gestisce operativita footer"| MIRROR
+        PAY -->|"Processa pagamenti UE"| MIRROR
+    end
+
+    style ADS fill:#1e293b,stroke:#38bdf8,color:#f8fafc
+    style ESCA fill:#1e293b,stroke:#a855f7,color:#f8fafc
+    style TG fill:#1e293b,stroke:#22c55e,color:#f8fafc
+    style AFF fill:#1e293b,stroke:#eab308,color:#f8fafc
+    style CASINO fill:#1e293b,stroke:#ef4444,color:#f8fafc
+
 ## 6. Tabella degli Indicatori di Compromissione (IoC)
 
 | Categoria | Indicatore (Defanged) | Ruolo nell'infrastruttura |
